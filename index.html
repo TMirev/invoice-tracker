@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InvoiceFlow | Dashboard</title>
+
+    <!-- CSS FILE -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">I</span>
+                <h2>InvoiceFlow</h2>
+            </div>
+
+            <nav class="navigation">
+
+                <p class="nav-heading">WORKSPACE</p>
+
+                <a href="#" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>▤</span> Invoices
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>♙</span> Clients
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>⇄</span> Payments
+                </a>
+
+                <p class="nav-heading">MANAGEMENT</p>
+
+                <a href="#" class="nav-link">
+                    <span>▥</span> Reports
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>⚙</span> Settings
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="user-profile">
+
+                    <div class="avatar">JD</div>
+
+                    <div>
+                        <h4>John Doe</h4>
+                        <p>Business Account</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="top-header">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your financial overview.</p>
+                </div>
+
+                <div class="header-actions">
+
+                    <button class="notification-btn"
+                        aria-label="Notifications">
+                        ♧
+                    </button>
+
+                    <button class="primary-btn" id="newInvoiceBtn">
+                        + New Invoice
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- FINANCIAL SUMMARY -->
+            <section class="summary-grid">
+
+                <article class="summary-card">
+                    <p>Total Invoiced</p>
+                    <h2>£12,450.00</h2>
+                    <span class="positive">↑ 12.5% this month</span>
+                </article>
+
+                <article class="summary-card">
+                    <p>Total Paid</p>
+                    <h2>£8,250.00</h2>
+                    <span class="positive">↑ 8.2% this month</span>
+                </article>
+
+                <article class="summary-card">
+                    <p>Outstanding</p>
+                    <h2>£3,200.00</h2>
+                    <span class="neutral">Awaiting payment</span>
+                </article>
+
+                <article class="summary-card">
+                    <p>Overdue</p>
+                    <h2>£1,000.00</h2>
+                    <span class="negative">Requires attention</span>
+                </article>
+
+            </section>
+
+
+            <!-- RECENT INVOICES -->
+            <section class="invoice-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Recent Invoices</h2>
+                        <p>Manage and track your latest invoices.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTER -->
+                <div class="table-controls">
+
+                    <input
+                        type="search"
+                        id="invoiceSearch"
+                        placeholder="Search invoices or clients..."
+                    >
+
+                    <select id="statusFilter">
+
+                        <option value="all">All statuses</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Unpaid">Unpaid</option>
+                        <option value="Partially Paid">Partially Paid</option>
+                        <option value="Overdue">Overdue</option>
+                        <option value="Draft">Draft</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- INVOICE TABLE -->
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Invoice</th>
+                                <th>Client</th>
+                                <th>Issue Date</th>
+                                <th>Due Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="invoiceTableBody">
+                        </tbody>
+
+                    </table>
+
+                    <p id="emptyMessage" class="empty-message">
+                        No invoices found.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer>
+                © 2026 InvoiceFlow. All rights reserved.
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT FILE -->
+    <script src="script/app.js"></script>
+    <script src="create_invoice.js"></script>
+
+</body>
+</html>

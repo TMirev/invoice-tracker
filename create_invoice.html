@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InvoiceFlow | Create Invoice</title>
+
+    <link rel="stylesheet" href="css/invoice_style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">I</span>
+                <h2>InvoiceFlow</h2>
+            </div>
+
+            <nav class="navigation">
+
+                <p class="nav-heading">WORKSPACE</p>
+
+                <a href="index.html" class="nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="index.html" class="nav-link active">
+                    <span>▤</span> Invoices
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>♙</span> Clients
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>⇄</span> Payments
+                </a>
+
+                <p class="nav-heading">MANAGEMENT</p>
+
+                <a href="#" class="nav-link">
+                    <span>▥</span> Reports
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>⚙</span> Settings
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="top-header">
+
+                <div>
+                    <h1>Create Invoice</h1>
+                    <p>Create and manage a new customer invoice.</p>
+                </div>
+
+                <a href="index.html" class="back-link">
+                    ← Back to Dashboard
+                </a>
+
+            </header>
+
+
+            <form id="invoiceForm">
+
+                <!-- CLIENT DETAILS -->
+                <section class="form-section">
+
+                    <h2>Client Information</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="clientName">Client Name</label>
+
+                            <input
+                                type="text"
+                                id="clientName"
+                                placeholder="Enter client name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clientEmail">Email Address</label>
+
+                            <input
+                                type="email"
+                                id="clientEmail"
+                                placeholder="client@example.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="clientAddress">Client Address</label>
+
+                            <textarea
+                                id="clientAddress"
+                                placeholder="Enter client address"
+                                rows="3"
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- INVOICE DETAILS -->
+                <section class="form-section">
+
+                    <h2>Invoice Details</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="invoiceNumber">Invoice Number</label>
+
+                            <input
+                                type="text"
+                                id="invoiceNumber"
+                                readonly
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="issueDate">Issue Date</label>
+
+                            <input
+                                type="date"
+                                id="issueDate"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dueDate">Due Date</label>
+
+                            <input
+                                type="date"
+                                id="dueDate"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vatRate">VAT Rate (%)</label>
+
+                            <select id="vatRate">
+                                <option value="0">0%</option>
+                                <option value="5">5%</option>
+                                <option value="20" selected>20%</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- INVOICE ITEMS -->
+                <section class="form-section">
+
+                    <div class="items-heading">
+                        <div>
+                            <h2>Invoice Items</h2>
+                            <p>Add the products or services being invoiced.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="secondary-btn"
+                            id="addItemBtn"
+                        >
+                            + Add Item
+                        </button>
+                    </div>
+
+
+                    <div class="items-table-wrapper">
+
+                        <table class="items-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price (£)</th>
+                                    <th>Total (£)</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="itemsTableBody">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- NOTES AND TOTALS -->
+                <section class="form-section">
+
+                    <div class="bottom-grid">
+
+                        <div class="form-group">
+                            <label for="invoiceNotes">Additional Notes</label>
+
+                            <textarea
+                                id="invoiceNotes"
+                                rows="5"
+                                placeholder="Payment instructions or additional information..."
+                            ></textarea>
+                        </div>
+
+
+                        <div class="totals-panel">
+
+                            <div class="total-row">
+                                <span>Subtotal</span>
+                                <strong id="subtotal">£0.00</strong>
+                            </div>
+
+                            <div class="total-row">
+                                <span>VAT</span>
+                                <strong id="vatAmount">£0.00</strong>
+                            </div>
+
+                            <div class="total-row grand-total">
+                                <span>Total</span>
+                                <strong id="grandTotal">£0.00</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FORM ACTIONS -->
+                <div class="form-actions">
+
+                    <a href="index.html" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                        id="saveInvoiceBtn"
+                    >
+                        Save Invoice
+                    </button>
+
+                </div>
+
+                <p id="formMessage" class="form-message"></p>
+
+            </form>
+
+        </main>
+
+    </div>
+
+    <script src="create_invoice.js" defer></script>
+
+</body>
+</html>
